@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,hmargin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{xcolor,tikz,booktabs,fancyhdr}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{163F50}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Rank parity from the central order of an elliptic L-function},pdfauthor={Taoyu Zhu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Rank parity and the central order}
+\fancyhead[R]{\small Taoyu Zhu}
+\fancyfoot[L]{\small\color{ink}Expository note \enspace/\enspace 20 December 2026}
+\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\ord}{ord}
+\newcommand{\ordone}{\ord_{s=1}}
+\newcommand{\sym}{\operatorname{Re}}
+\newcommand{\code}[1]{\textnormal{\small\texttt{#1}}}
+\setlength{\parindent}{1.25em}\setlength{\parskip}{2.5pt}
+\setcounter{tocdepth}{1}\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Arithmetic geometry}\hfill Expository note \enspace/\enspace 20 December 2026}\par
+\vspace{7pt}\hrule\vspace{18pt}
+\noindent{\LARGE\bfseries Rank parity from the central order\\[3pt]of an elliptic \boldmath$L$-function\par}
+\vspace{10pt}\noindent{\large Taoyu Zhu}\par\vspace{7pt}
+\begin{abstract}
+For an elliptic curve over $\Q$, the first nonzero Taylor coefficient of the completed $L$-function determines the root number. We give the classical deduction of Mordell--Weil rank parity from the rank equality in OpenAI's December 2026 preprint. We prove that the Euler product and reflection equation determine the entire completion, including its scale and sign. A Lean formalisation separates this analytic argument from the arithmetic input.
+\end{abstract}
+\section*{AI Disclosure}
+The author chose the classical deduction from the rank equality as the formalisation target. OpenAI's Codex assisted with the proofs, writing, Lean development and verification scripts. Lean has checked the analytic argument and the implication from the rank equality; local verification of the upstream rank proof is still in progress.
+{\par\centering\small\url{https://github.com/GFRIEND-Eunha-Yuju/elliptic-rank-parity}\par}
+\tableofcontents
+\section{Introduction}\label{sec:intro}
+If $L(E,1)=0$, evaluating the functional equation at the centre gives only $0=0$. The first nonzero term is more informative. In the coordinate $t=s-1$, reflection changes the sign of $t$ and so acts on a term of degree $m$ by $(-1)^m$ (Figure~\ref{fig:term}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={inner sep=3pt},font=\normalsize]
+\node (a) at (0,0) {$\Lambda(1+t)$};\node (b) at (7,0) {$\Lambda(1-t)$};
+\node (c) at (0,-1.45) {$c t^m$};\node (d) at (7,-1.45) {$(-1)^m c t^m$};
+\draw[->,ink] (a)--node[above] {$t\mapsto -t$} (b);
+\draw[->,ink] (c)--node[below] {multiply by $(-1)^m$} (d);
+\draw[->,ink] (a)--node[left,font=\small] {first term} (c);
+\draw[->,ink] (b)--node[right,font=\small] {first term} (d);
+\end{tikzpicture}
+\caption{Reflection of the leading term, with $c\ne 0$. The functional equation also multiplies that term by the root number.}\label{fig:term}
+\end{figure}
+
+\newpage
+\noindent The implication from Birch--Swinnerton-Dyer to rank parity is classical \cite[\S1.1]{CKD}. We use the rank theorem stated in \cite[Theorem~1.1]{OAI} as an external result. Our purpose is to make the deduction precise enough to check in Lean, not to give a new proof of that theorem.
+\par Let $E/\Q$ have conductor $N_E$. Write $r(E)=\rk E(\Q)$ for the rank of the free part of its finitely generated group of rational points. At a prime $p$ of good reduction put $a_p=p+1-\#E(\F_p)$. At a bad prime put $a_p=1,-1,0$ for split multiplicative, nonsplit multiplicative and additive reduction, respectively.
+\begin{definition}\label{def:main}
+Write $L(E,s)$ for the entire continuation of the product
+\[
+ \prod_{p\nmid N_E}(1-a_p p^{-s}+p^{1-2s})^{-1}
+ \prod_{p\mid N_E}(1-a_p p^{-s})^{-1},\qquad \sym s>3/2.
+\]
+For a positive integer $N$ set $A_N(s)=N^{s/2}(2\pi)^{-s}\Gamma(s)$, using real logarithms for the powers of positive bases. The \emph{root number} $w(E)$ is the scalar in
+\begin{equation}\label{eq:fe}
+ \Lambda_E(2-s)=w(E)\Lambda_E(s),\qquad
+ \Lambda_E(s)=A_{N_E}(s)L(E,s)\quad(\sym s>0).
+\end{equation}
+Here $\Lambda_E$ denotes the entire continuation of the indicated product.
+\end{definition}
+Modularity \cite[Theorem A]{BCDT} identifies $L(E,s)$ with the $L$-function of a weight-two newform of level $N_E$. Its functional equation gives both continuations and \eqref{eq:fe}; see \cite[\S1.1]{OAI}. We will need only one nonzero value of $L(E,s)$. Lemma~\ref{lem:five} supplies it directly from the local factors. Thus $\Lambda_E$ is not identically zero, and reflecting twice gives $w(E)^2=1$.
+
+\paragraph{Main results.} For every elliptic curve $E/\Q$, Theorem~\ref{thm:analytic} gives $w(E)=(-1)^{\ordone L(E,s)}$. Theorem~\ref{thm:scale} shows that there is exactly one quadruple $(L,\Lambda,N,w)$ satisfying Definition~\ref{def:main} with the same Euler factors and an arbitrary positive integer scale in place of $N_E$ in the completion. Thus a construction that produces some scale already determines the usual sign.
+
+Corollary~\ref{cor:parity} deduces $(-1)^{r(E)}=w(E)$ for every such curve from the cited rank theorem. For instance, $y^2+y=x^3-x$ has one bad prime, $37$, with nonsplit multiplicative reduction. The real and finite signs give $(-1)(+1)=-1$, so the rank is odd (Example~\ref{ex:nodes}).
+
+\paragraph{Related result.} OpenAI's companion preprint already states rank parity over every number field $K$ \cite[Corollary~30.2]{SHA}. It applies \cite[Theorem~1.1]{SHA} over $K(E[2])$ to obtain the finiteness of the $2$- and $3$-primary parts of the Tate--Shafarevich group required by T. and V. Dokchitser \cite[Theorem~1.2]{DD}. Here we follow the analytic route over $\Q$.
+\section{Reflection at the centre}\label{sec:reflection}
+\begin{lemma}\label{lem:reflection}
+Let $F$ be meromorphic at $1$ with finite order $m\geq 0$. Suppose $F(2-s)=wF(s)$ on a punctured neighbourhood of $1$, for some $w\in\C$. Then $w=(-1)^m$.
+\end{lemma}
+\begin{proof}
+Write $F(1+t)=t^m g(t)$ for small $t\ne0$, with $g$ holomorphic at zero and $g(0)\ne0$. Restrict to a punctured disc on which the factorisation holds at both $t$ and $-t$. Substitution and cancellation of $t^m$ yield
+\[
+ (-1)^m g(-t)=w g(t).
+\]
+Letting $t\to0$ and dividing by $g(0)$ proves the assertion. In particular, we have not divided by $F(1)$.
+\end{proof}
+\newpage
+\begin{lemma}\label{lem:cont}
+If two meromorphic functions on $\C$ agree on $\sym s>3/2$, then they agree on a punctured neighbourhood of $1$ and have the same order there.
+\end{lemma}
+\begin{proof}
+The difference vanishes on a disc about $2$. By the meromorphic identity theorem on the connected domain $\C$, it vanishes as a meromorphic function. Discarding the centre of a sufficiently small disc about $1$ therefore gives pointwise agreement. The Laurent expansions coincide, which gives equality of orders even if values assigned at isolated points differ.
+\end{proof}
+The identity theorem reduces finiteness of the central order to a single nonzero value. Working well inside the half-plane of convergence lets us use only a count of possible coordinates.
+\begin{lemma}\label{lem:five}
+The Euler product in Definition~\ref{def:main} satisfies $L(E,5)\ne0$.
+\end{lemma}
+\begin{proof}
+Write $D_p$ for the local denominator at $s=5$. At a good prime, $1\le\#E(\F_p)\le p^2+1$ by counting affine pairs and the point at infinity. Hence $|a_p|\le p^2$. Thus
+\[
+ |D_p-1|\le |a_p|p^{-5}+p^{-9}\le 2p^{-3}<1.
+\]
+At a bad prime the bound $p^{-5}$ suffices. Hence each $D_p$ is nonzero and $\sum_p |D_p-1|$ converges. The estimate $|\prod_{p\in S}D_p-1|\le\exp(\sum_{p\in S}|D_p-1|)-1$ on finite tails, together with boundedness of the partial products, makes them Cauchy. Multiplying by the corresponding partial products of $D_p^{-1}$ and passing to the limit gives
+\[
+ L(E,5)\prod_p D_p=1.
+\]
+In particular $L(E,5)\ne 0$.
+\end{proof}
+\begin{theorem}\label{thm:analytic}
+For every elliptic curve $E/\Q$,
+\[
+ w(E)=(-1)^{\ordone L(E,s)}.
+\]
+\end{theorem}
+\begin{proof}
+An infinite order at $1$ would force the entire continuation to vanish on a disc and hence everywhere, contrary to Lemma~\ref{lem:five}. Put $m=\ordone L(E,s)$. For every $N>0$ the factor $A_N$ is holomorphic near $1$ and
+\[
+ A_N(1)=\frac{\sqrt{N}}{2\pi}\Gamma(1)=\frac{\sqrt N}{2\pi}\ne0.
+\]
+Thus multiplication by $A_{N_E}$ leaves $m$ unchanged. Apply Lemma~\ref{lem:reflection} to $\Lambda_E$ using \eqref{eq:fe}. If the order was computed with a different meromorphic continuation of the same Euler product, Lemma~\ref{lem:cont} gives the same $m$.
+\end{proof}
+
+\begin{theorem}[Uniqueness of the completion]\label{thm:scale}
+For every $E/\Q$ there is exactly one quadruple $(L,\Lambda,N,w)$ with $L,\Lambda$ entire, $N$ a positive integer and $w\in\C$, such that $L$ continues the product in Definition~\ref{def:main}, $\Lambda=A_N L$ on $\sym s>0$ and $\Lambda(2-s)=w\Lambda(s)$ on $\C$.
+\end{theorem}
+\begin{proof}
+Modularity supplies one quadruple. For two choices the identity theorem gives $L_1=L_2$. Both completions have the same finite order at $1$, so Lemma~\ref{lem:reflection} fixes both signs. For small real $t>0$ neither completion vanishes at $1\pm t$, since their zeros are isolated. Reflection makes $\Lambda_1/\Lambda_2$ equal at these points. Cancelling the common factors yields
+\[
+ (N_1/N_2)^{(1+t)/2}=(N_1/N_2)^{(1-t)/2}.
+\]
+Thus $(N_1/N_2)^t=1$ and positivity gives $N_1=N_2$. The completions now agree on $\sym s>0$, hence everywhere by the identity theorem.
+\end{proof}
+\newpage
+\section{From analytic order to rank}\label{sec:rank}
+\begin{corollary}[Rank parity over $\Q$, from {\cite[Theorem~1.1]{OAI}}]\label{cor:parity}
+For every elliptic curve $E/\Q$,
+\begin{equation}\label{eq:parity}
+ (-1)^{\rk E(\Q)}=w(E).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Fix $E/\Q$. Theorem~1.1 of the preprint \cite{OAI} gives $r(E)=\ordone L(E,s)$. The product on p.~1 of that paper uses all the factors of Definition~\ref{def:main}, including $(1-p^{-s})^{-1}$, $(1+p^{-s})^{-1}$ and $1$ at split multiplicative, nonsplit multiplicative and additive primes, respectively. Its continuation is therefore the same by Lemma~\ref{lem:cont}. The equation in \cite[\S1.1]{OAI} is written in the reverse direction, which gives the same sign on replacing $s$ by $2-s$. Substitution into Theorem~\ref{thm:analytic} proves \eqref{eq:parity}.
+\end{proof}
+\noindent In fact, if $m=\ordone L(E,s)$, Theorem~\ref{thm:analytic} gives $(-1)^{r(E)}=w(E)$ if and only if $r(E)\equiv m\pmod 2$: the powers of $-1$ take distinct values on the two residue classes. The rank equality supplies more than this congruence.
+\begin{example}[Two nodes with opposite signs]\label{ex:nodes}
+Consider the integral models
+\[
+ E_{11}: y^2+y=x^3-x^2,\qquad E_{37}: y^2+y=x^3-x.
+\]
+The Weierstrass invariants $(b_2,b_4,b_6,b_8)$ are $(-4,0,1,-1)$ and $(0,-2,1,-1)$, respectively. The formula
+\[
+ \Delta=-b_2^2 b_8-8b_4^3-27b_6^2+9b_2 b_4 b_6
+\]
+gives $16-27=-11$ and $64-27=37$. Each model is minimal at its only bad prime: a further integral minimisation would lower the valuation by a positive multiple of $12$, whereas it is only $1$ \cite[Chap.~VII]{Sil}. At all other finite primes the displayed model has good reduction.
+
+At $11$ the two partial derivatives vanish when $2y+1=0$ and $x(2-3x)=0$. Of the two possible abscissae, only $8$ lies on the curve with $y=5$. At $37$ the conditions are $2y+1=0$ and $3x^2=1$; only $x=5$ of the roots $\pm5$ lies on the curve with $y=18$. Translating the singular points to the origin gives the exact reduced equations
+\[
+ \begin{array}{lll}
+ \F_{11}:& (x,y)=(8+u,5+v), &v^2-u^2-u^3=0,\\[2pt]
+ \F_{37}:& (x,y)=(5+u,18+v),&v^2-15u^2-u^3=0.
+ \end{array}
+\]
+The first tangent cone factors as $(v-u)(v+u)$. The second has two distinct lines over an algebraic closure but neither is rational over $\F_{37}$: $15^2=3$, $15^4=9$, $15^8=7$, $15^{16}=12$ and $15^{18}=36=-1$ in this field. The reductions are therefore split and nonsplit multiplicative, respectively.
+
+Each curve has prime conductor $p$ since its only bad reduction is multiplicative. At prime level the Fricke involution is the Atkin--Lehner involution at $p$. Its eigenvalue $\lambda_p$ on the normalised weight-two newform $f$ is the local root number \cite[Remark 2.2]{CKD}. To see the sign at infinity, note that $f(i/(py))=-\lambda_p p y^2 f(iy)$. The cusp condition gives convergence at both ends. Substituting $y\mapsto 1/(py)$ in $\Lambda_E(s)=p^{s/2}\int_0^\infty f(iy)y^{s-1}\,dy$ gives $w(E)=-\lambda_p$. The split and nonsplit cases have $\lambda_p=-1$ and $+1$, respectively \cite[Theorem 2.3]{CKD}. Hence
+\[
+ w(E_{11})=(-1)(-1)=+1,\qquad w(E_{37})=(-1)(+1)=-1.
+\]
+Corollary~\ref{cor:parity} gives even rank for $E_{11}$ and odd rank for $E_{37}$. Neither calculation determines the exact rank. The $E_{11}$ case also appears in \cite[Example 2.6]{CKD}.
+\end{example}
+
+For $E_{37}$ the first nonzero term of $\Lambda_{E_{37}}(1+t)$ has odd degree. For $E_{11}$ it may be constant. The sign $+1$ alone cannot distinguish rank zero from a positive even rank.
+\newpage
+\section{Scope of the Lean verification}\label{sec:lean}
+\paragraph{How the sign is defined.} The main development uses Lean~4.34.1 and mathlib revision \code{d13f23b723b8}, as in \cite{OAI}. In the namespace \code{ECParity.Euler}, the theorem \code{signed\_completion} uses modularity to produce a completion for the product over all primes. The definition \code{rootNumber} chooses its sign without using the rank. The analytic proofs do not import the rank theorem.
+
+\paragraph{What has been checked.} The lemma \code{ECParity.sign\_of\_reflection} works on a punctured neighbourhood. The theorem \code{order\_and\_rootNumber} uses Lemma~\ref{lem:five} to produce a finite central order. The theorem \code{unique\_completed\_data} gives Theorem~\ref{thm:scale}, and \code{rank\_parity\_iff\_mod\_two} proves the equivalence after Corollary~\ref{cor:parity} for given finite rank and order witnesses. This equivalence alone does not establish the congruence.
+
+\paragraph{Where the rank theorem enters.} The upstream statement \code{BSD.MainStatement} quantifies over every entire continuation of the Euler product. We instantiate it with the function in the completion. It gives one natural number representing both the order and the cardinal rank of the rational point group, including the point at infinity. Only then do we pass to \code{Module.finrank}. This deduction, \code{sign\_eq}, has been checked with the rank theorem as an explicit premise.
+
+The paper cites \cite[Theorem~1.1]{OAI}; it does not independently certify that preprint. The Lean proof of \code{parity} invokes its implementation, \code{BSD.RADCOM.main}. At the date of this version the local replay of this dependency is incomplete. We make no claim of end-to-end verification.
+
+\paragraph{Scope.} The formal sign is characterised by \eqref{eq:fe} at some positive integral scale. We do not separately formalise the identification with the minimal conductor or the product of local root numbers. A separate Lean~4.36.0 check covers the discriminants, singular points, translations and tangent cones in Example~\ref{ex:nodes}, not the local sign formula or the exact ranks.
+\paragraph{Acknowledgements.} The author thanks GFRIEND for inspiration and encouragement.
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{BCDT} C. Breuil, B. Conrad, F. Diamond and R. Taylor, \href{https://doi.org/10.1090/S0894-0347-01-00370-8}{On the modularity of elliptic curves over $\Q$: wild $3$-adic exercises}, \emph{J. Amer. Math. Soc.} \textbf{14} (2001), 843--939.
+\bibitem{CKD} L. Cowland Kellock and V. Dokchitser, \emph{Root numbers and parity phenomena}, \href{https://arxiv.org/abs/2303.07883}{arXiv:2303.07883} (2023).
+\bibitem{DD} T. Dokchitser and V. Dokchitser, \href{https://doi.org/10.1515/crelle.2011.060}{Root numbers and parity of ranks of elliptic curves}, \emph{J. Reine Angew. Math.} \textbf{658} (2011), 39--64. \href{https://arxiv.org/abs/0906.1815v1}{Numbering as in arXiv:0906.1815v1}.
+\bibitem{OAI} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}{\emph{On the Birch and Swinnerton-Dyer conjecture for elliptic curves over $\Q$}}, OpenAI Math Release preprint, 19 December 2026, pp.~1--2, Theorem 1.1. Repository snapshot \code{25d68c071b48}.
+\bibitem{SHA} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf}{\emph{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields}}, OpenAI Math Release preprint, 19 December 2026, Theorem~1.1 and Corollary~30.2, pp.~1, 600. Repository snapshot \code{25d68c071b48}.
+\bibitem{Sil} J. H. Silverman, \href{https://doi.org/10.1007/978-0-387-09494-6}{\emph{The Arithmetic of Elliptic Curves}}, 2nd ed., Graduate Texts in Mathematics 106, Springer, 2009.
+\end{thebibliography}\endgroup
+\end{document}
