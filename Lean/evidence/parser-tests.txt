@@ -1,0 +1,16 @@
+test_diagnostics (__main__.AuditTests.test_diagnostics) ... ok
+test_exact_axiom_lists (__main__.AuditTests.test_exact_axiom_lists) ... ok
+test_independent_axiom_allowlist (__main__.AuditTests.test_independent_axiom_allowlist) ... ok
+test_release_groups (__main__.AuditTests.test_release_groups) ... ok
+test_row_identity (__main__.AuditTests.test_row_identity) ... ok
+test_synthetic_subsets (__main__.AuditTests.test_synthetic_subsets) ... ok
+test_unparsed_records (__main__.AuditTests.test_unparsed_records) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.065s
+
+OK
+Release SHA-256: 7782edbba3385fa8d5962e2790b7654e236a921ef24d84a945092a8701e6afe5
+19 groups, 156 rows, 139 distinct names
+Cases: accepted=20, allowed_superset=7, diagnostic=6, duplicate=156, duplicate_at_same_count=137, duplicate_axiom=156, extra_axiom=156, missing=156, outside_allowlist=1, renamed=156, reversed_axioms=153, same_size_subset=1, strict_subset=154, swapped_lists=1, swapped_rows=137, unparsed=2
+PASS: 1399 synthetic logs; 20 accepted, 1379 rejected as expected

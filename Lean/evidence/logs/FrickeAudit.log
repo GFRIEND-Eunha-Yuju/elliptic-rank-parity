@@ -1,0 +1,9 @@
+Assembly.instEuler
+@ECParity.Prime.prime_fricke : ∀ {A : Atlas} {N : ℕ} [inst : NeZero N] {p : Nat.Primes} {f : Music},
+  Lead A N f →
+    f ≠ 0 →
+      A.Pervasive →
+        N.factorization ↑p = 1 →
+          (∀ {t : Music}, Flagged N t → irat (mirror N) • t = Wq p 1 • t) →
+            ∃ F, Score (⇑F) A.tune ∧ fricke N ⇑F = -↑(A.trace p) • ⇑F
+'ECParity.Prime.prime_fricke' depends on axioms: [propext, Classical.choice, Quot.sound]

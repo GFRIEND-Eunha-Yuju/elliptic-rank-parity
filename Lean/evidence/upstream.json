@@ -1,0 +1,27 @@
+{
+  "artifacts_per_module": 5,
+  "finished_at": "2026-12-20T13:02:38+08:00",
+  "kind": "Summary of the source rebuild joined to the local check, not a verify.py receipt",
+  "object_digest": "7137b5e50bbc004c3304cd94d34e8a8f8a29fe7d62ef3ec95774438b865ebc05",
+  "recorded_dependencies": {
+    "order_and_rootNumber": "ready_for_lean_check",
+    "parity": "ready_for_lean_check",
+    "parity_certificate": "ready_for_lean_check",
+    "parity_for_every_sign": "ready_for_lean_check",
+    "rootNumber_unique": "ready_for_lean_check",
+    "scale_and_sign": "ready_for_lean_check"
+  },
+  "run_table_check": "One pass per module, exact name set of the locked source closure. The table and binary cache are not distributed.",
+  "run_table_sha256": "3bc96e1a3a3d8112b4b887ec9fdd7ea89a5e27918b735bac74743c1de3cefe87",
+  "sealed_artifacts": 72995,
+  "source_replay": {
+    "cached": 0,
+    "commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+    "compiled": 14599,
+    "edges": 39623,
+    "failed": 0,
+    "object_ledger_sha256": "05d3caf804c0d103861ae7172c29689cf7f4337d28fb787e162479a21b7e2dbb",
+    "source_sha256": "c3f23ea491f8c4201a7e5459eb07fb39fa1f6c24079a05842aeb90330d4ec467"
+  },
+  "trust": "Prebuilt toolchain, mathlib and its dependencies are trusted. No independent conductor or local epsilon formula."
+}

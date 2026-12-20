@@ -30,30 +30,34 @@
 \begin{document}
 \thispagestyle{empty}
 \noindent{\small\color{ink}\textsc{Arithmetic geometry}\hfill Expository note \enspace/\enspace 20 December 2026}\par
-\vspace{7pt}\hrule\vspace{18pt}
+\vspace{6pt}\hrule\vspace{12pt}
 \noindent{\LARGE\bfseries Rank parity from the central order\\[3pt]of an elliptic \boldmath$L$-function\par}
-\vspace{10pt}\noindent{\large Taoyu Zhu}\par\vspace{7pt}
+\vspace{8pt}\noindent {\large Taoyu Zhu\textsuperscript{1,2}\par}
+ \vspace{3pt}
+ \noindent{\small\textsuperscript{1}Biomedical Pioneering Innovation Center (BIOPIC), Peking University,\\
+ Beijing 100871, China\\
+ \textsuperscript{2}Ourproof\par}\vspace{2pt}
 \begin{abstract}
-For an elliptic curve over $\Q$, the first nonzero Taylor coefficient of the completed $L$-function determines the root number. We give the classical deduction of Mordell--Weil rank parity from the rank equality in OpenAI's December 2026 preprint. We prove that the Euler product and reflection equation determine the entire completion, including its scale and sign. A Lean formalisation separates this analytic argument from the arithmetic input.
+For an elliptic curve over $\Q$, the degree of the first nonzero Taylor term of the completed $L$-function at $1$ determines its root number. We prove that the Euler product and functional equation determine the completion, including its scale and sign. We formalise in Lean the classical deduction of rank parity from the rank equality in OpenAI's December 2026 preprint and work out two examples with opposite signs.
 \end{abstract}
 \section*{AI Disclosure}
-The author chose the classical deduction from the rank equality as the formalisation target. OpenAI's Codex assisted with the proofs, writing, Lean development and verification scripts. Lean has checked the analytic argument and the implication from the rank equality; local verification of the upstream rank proof is still in progress.
+The author chose the deduction from the rank equality as the formalisation target. OpenAI's Codex assisted with the proofs, writing, Lean development and verification scripts. The Lean proof uses the upstream implementation of the rank theorem, which we rebuilt from source.
 {\par\centering\small\url{https://github.com/GFRIEND-Eunha-Yuju/elliptic-rank-parity}\par}
-\tableofcontents
+{\small\setlength{\parskip}{0pt}\tableofcontents}
 \section{Introduction}\label{sec:intro}
 If $L(E,1)=0$, evaluating the functional equation at the centre gives only $0=0$. The first nonzero term is more informative. In the coordinate $t=s-1$, reflection changes the sign of $t$ and so acts on a term of degree $m$ by $(-1)^m$ (Figure~\ref{fig:term}).
 
-\begin{figure}[ht]
+\setlength{\intextsep}{7pt}\begin{figure}[!h]
 \centering
 \begin{tikzpicture}[>=Stealth,every node/.style={inner sep=3pt},font=\normalsize]
 \node (a) at (0,0) {$\Lambda(1+t)$};\node (b) at (7,0) {$\Lambda(1-t)$};
-\node (c) at (0,-1.45) {$c t^m$};\node (d) at (7,-1.45) {$(-1)^m c t^m$};
+\node (c) at (0,-1.32) {$c t^m$};\node (d) at (7,-1.32) {$(-1)^m c t^m$};
 \draw[->,ink] (a)--node[above] {$t\mapsto -t$} (b);
 \draw[->,ink] (c)--node[below] {multiply by $(-1)^m$} (d);
 \draw[->,ink] (a)--node[left,font=\small] {first term} (c);
 \draw[->,ink] (b)--node[right,font=\small] {first term} (d);
 \end{tikzpicture}
-\caption{Reflection of the leading term, with $c\ne 0$. The functional equation also multiplies that term by the root number.}\label{fig:term}
+\caption{Reflection of the first nonzero term of $\Lambda$ at $1$, where $c\ne 0$.}\label{fig:term}
 \end{figure}
 
 \newpage
@@ -175,19 +179,18 @@ Each curve has prime conductor $p$ since its only bad reduction is multiplicativ
 Corollary~\ref{cor:parity} gives even rank for $E_{11}$ and odd rank for $E_{37}$. Neither calculation determines the exact rank. The $E_{11}$ case also appears in \cite[Example 2.6]{CKD}.
 \end{example}
 
-For $E_{37}$ the first nonzero term of $\Lambda_{E_{37}}(1+t)$ has odd degree. For $E_{11}$ it may be constant. The sign $+1$ alone cannot distinguish rank zero from a positive even rank.
+For $E_{37}$ the central order is odd, so $L(E_{37},1)=0$. For $E_{11}$ it is even. The sign $+1$ alone cannot distinguish rank zero from a positive even rank.
 \newpage
 \section{Scope of the Lean verification}\label{sec:lean}
-\paragraph{How the sign is defined.} The main development uses Lean~4.34.1 and mathlib revision \code{d13f23b723b8}, as in \cite{OAI}. In the namespace \code{ECParity.Euler}, the theorem \code{signed\_completion} uses modularity to produce a completion for the product over all primes. The definition \code{rootNumber} chooses its sign without using the rank. The analytic proofs do not import the rank theorem.
+\paragraph{Defining the sign.} In the namespace \code{ECParity.Euler}, \code{signed\_completion} uses modularity to construct a completion of the Euler product over all primes. The definition \code{rootNumber} takes its sign without reference to rank. Theorem~\ref{thm:scale} (\code{unique\_completed\_data}) makes the choice immaterial. In particular, the classical completion at conductor $N_E$ has this sign. Lean does not separately identify the scale with the arithmetic conductor for general $E$ or compute a product of local epsilon factors.
 
-\paragraph{What has been checked.} The lemma \code{ECParity.sign\_of\_reflection} works on a punctured neighbourhood. The theorem \code{order\_and\_rootNumber} uses Lemma~\ref{lem:five} to produce a finite central order. The theorem \code{unique\_completed\_data} gives Theorem~\ref{thm:scale}, and \code{rank\_parity\_iff\_mod\_two} proves the equivalence after Corollary~\ref{cor:parity} for given finite rank and order witnesses. This equivalence alone does not establish the congruence.
+\paragraph{Passing to rank.} The lemma \code{sign\_eq} takes the rank equality as a premise. The theorem \code{parity} supplies it by invoking \code{BSD.RADCOM.main} from \cite{OAI}. The theorem \code{parity\_with\_continuations} gives a single natural number for the cardinal rank of the rational point group, its \code{finrank} and the central order of every meromorphic continuation of the same product. Thus finiteness is proved before using \code{finrank}. The main statement, \code{ECParity.rank\_parity}, characterises all complex scalars satisfying \eqref{eq:fe} at some positive integer scale: the only one is $(-1)^{r(E)}$.
 
-\paragraph{Where the rank theorem enters.} The upstream statement \code{BSD.MainStatement} quantifies over every entire continuation of the Euler product. We instantiate it with the function in the completion. It gives one natural number representing both the order and the cardinal rank of the rational point group, including the point at infinity. Only then do we pass to \code{Module.finrank}. This deduction, \code{sign\_eq}, has been checked with the rank theorem as an explicit premise.
+\paragraph{Examples.} For Example~\ref{ex:nodes}, Lean derives the pairs $(N,w)=(11,+1)$ and $(37,-1)$ from local polynomials, modularity, the Fricke involution and Mellin reflection. This determines the parity of both central orders without using ranks. Only the last step, \code{rank11} and \code{rank37} in \code{ECParity.Prime}, uses the rank theorem.
 
-The paper cites \cite[Theorem~1.1]{OAI}; it does not independently certify that preprint. The Lean proof of \code{parity} invokes its implementation, \code{BSD.RADCOM.main}. At the date of this version the local replay of this dependency is incomplete. We make no claim of end-to-end verification.
+\paragraph{Checks.} We rebuilt the 14,599 upstream modules needed for the rank theorem with Lean~4.34.1 and precompiled mathlib (\code{d13f23b723b8}). All 48 local modules compiled and passed \code{leanchecker}. The main theorem depends only on \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
 
-\paragraph{Scope.} The formal sign is characterised by \eqref{eq:fe} at some positive integral scale. We do not separately formalise the identification with the minimal conductor or the product of local root numbers. A separate Lean~4.36.0 check covers the discriminants, singular points, translations and tangent cones in Example~\ref{ex:nodes}, not the local sign formula or the exact ranks.
-\paragraph{Acknowledgements.} The author thanks GFRIEND for inspiration and encouragement.
+\paragraph{Acknowledgements.} The author thanks the contributors to the \href{https://www.goldbach.tech/}{Goldbach Open Conjecture Platform} and the Zhihu AI4S Community. On a personal note, the author is grateful to Sowon, Yerin, Eunha, Yuju, SinB and Umji of GFRIEND for eleven years of companionship through their music.
 \begingroup\small
 \begin{thebibliography}{9}\setlength{\itemsep}{2pt}
 \bibitem{BCDT} C. Breuil, B. Conrad, F. Diamond and R. Taylor, \href{https://doi.org/10.1090/S0894-0347-01-00370-8}{On the modularity of elliptic curves over $\Q$: wild $3$-adic exercises}, \emph{J. Amer. Math. Soc.} \textbf{14} (2001), 843--939.

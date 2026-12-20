@@ -1,0 +1,33 @@
+primeForm : ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] (p : Nat.Primes) (a : ℤ),
+  (∀ (q : Nat.Primes),
+      q ≠ p → WeierstrassCurve.HasGoodReduction ℤ_[↑q] (WeierstrassCurve.minimal ℤ_[↑q] (E.baseChange ℚ_[↑q]))) →
+    WeierstrassCurve.localPolynomial ℤ_[↑p] (E.baseChange ℚ_[↑p]) = 1 - C a * X →
+      a ≠ 0 →
+        ∃ A F,
+          (∀ (q : Nat.Primes), WeierstrassCurve.localPolynomial ℤ_[↑q] (E.baseChange ℚ_[↑q]) = A.poly q) ∧
+            A.trace p = a ∧
+              XL.Classic.Score (⇑F) A.tune ∧ OAI.NumberTheory.Transcendence.MixedTate.Modular.fricke ↑p ⇑F = -↑a • ⇑F
+primeCompletion : ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] (p : Nat.Primes) (a : ℤ),
+  (∀ (q : Nat.Primes),
+      q ≠ p → WeierstrassCurve.HasGoodReduction ℤ_[↑q] (WeierstrassCurve.minimal ℤ_[↑q] (E.baseChange ℚ_[↑q]))) →
+    WeierstrassCurve.localPolynomial ℤ_[↑p] (E.baseChange ℚ_[↑p]) = 1 - C a * X →
+      a ≠ 0 → ∃ L Λ, IsCompletedTuple E (L, Λ, ↑p, ↑a)
+@identifyCompletion : ∀ {E : WeierstrassCurve ℚ} [inst : E.IsElliptic] {p : ℕ} {a : ℂ},
+  (∃ L Λ, IsCompletedTuple E (L, Λ, p, a)) →
+    rootNumber E = a ∧ ∀ (d : (ℂ → ℂ) × (ℂ → ℂ) × ℕ × ℂ), IsCompletedTuple E d → d.2.2 = (p, a)
+sign11 : rootNumber (E11 ℚ) = 1
+sign37 : rootNumber (E37 ℚ) = -1
+'ECParity.Prime.inputs11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.inputs37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.primeForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.primeCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.identifyCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.completion11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.completion37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.sign11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.sign37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.scaleSign11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.scaleSign37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.order11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.order37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.centralZero37' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,58 @@
+{
+  "AnalyticAudit": [
+    "OAI.NumberTheory.RankCircuits.LT.modularity",
+    "ECParity.Euler.completions",
+    "ECParity.Euler.signed_completion",
+    "ECParity.Euler.rootNumber_spec",
+    "ECParity.Euler.rootNumber_cases",
+    "ECParity.Nonzero.euler_five",
+    "ECParity.Nonzero.order_ne_top",
+    "ECParity.Nonzero.finite_order",
+    "ECParity.Nonzero.not_identically_zero",
+    "ECParity.Euler.euler_unique",
+    "ECParity.Euler.on_strip",
+    "ECParity.Euler.analytic_sign",
+    "ECParity.Euler.euler_rigidity",
+    "ECParity.Euler.analytic_parity",
+    "ECParity.Euler.sign_eq_of_isSign",
+    "ECParity.Euler.rootNumber_unique",
+    "ECParity.Euler.order_and_rootNumber",
+    "ECParity.Euler.scale_and_sign"
+  ],
+  "BridgeAudit": [
+    "ECParity.Euler.sign_exists",
+    "ECParity.Euler.sign_eq",
+    "ECParity.Euler.sign_unique",
+    "ECParity.Euler.rootFrom_spec",
+    "ECParity.Euler.parity_of_inputs"
+  ],
+  "CanonicalAudit": [
+    "ECParity.Euler.unique_completed_data",
+    "ECParity.Euler.pow_neg_one_iff",
+    "ECParity.Euler.rank_parity_iff_mod_two"
+  ],
+  "ExactAudit": [
+    "ECParity.Inspection.literal_parity",
+    "OAI.NumberTheory.BSD.RADCOM.main",
+    "ECParity.Euler.parity",
+    "ECParity.Euler.parity_certificate"
+  ],
+  "FinalAudit": [
+    "OAI.NumberTheory.BSD.RADCOM.main",
+    "ECParity.Euler.completions",
+    "ECParity.Euler.rootNumber_spec",
+    "ECParity.Euler.rootNumber_unique",
+    "ECParity.Euler.scale_and_sign",
+    "ECParity.Euler.order_and_rootNumber",
+    "ECParity.Euler.sign_eq",
+    "ECParity.Euler.parity",
+    "ECParity.Euler.parity_for_every_sign",
+    "ECParity.Euler.parity_certificate"
+  ],
+  "JointAudit": [
+    "ECParity.Euler.unique_completed_parity"
+  ],
+  "PackAudit": [
+    "ECParity.Euler.unique_completed_parity_of_rank"
+  ]
+}

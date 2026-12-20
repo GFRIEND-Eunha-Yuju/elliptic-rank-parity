@@ -1,0 +1,2 @@
+unique_completed_parity : ∀ (E : WeierstrassCurve ℚ) [inst : E.IsElliptic], CompletedRankParity E
+'ECParity.Euler.unique_completed_parity' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+@ECParity.Prime.mirrorAt : ∀ {N : ℕ} [inst : NeZero N] {p : Nat.Primes} {t : Music},
+  Flagged N t →
+    N.factorization ↑p = 1 → (∀ (q : Nat.Primes), q ≠ p → N.factorization ↑q = 0) → irat (mirror N) • t = Wq p 1 • t
+'ECParity.Prime.mirrorAt' depends on axioms: [propext, Classical.choice, Quot.sound]

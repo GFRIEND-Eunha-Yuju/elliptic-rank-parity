@@ -1,0 +1,17 @@
+ECParity.Euler.euler_product_iff : ∀ (E : WeierstrassCurve ℚ) (G : ℂ → ℂ),
+  HW.Euler E G ↔ ECParity.HasRationalEulerProduct E G
+ECParity.Euler.parity_with_continuations : ∀ (E : WeierstrassCurve ℚ) [inst : E.IsElliptic],
+  (∃! d, ECParity.Euler.IsCompletedTuple E d) ∧
+    ∃! n,
+      Module.rank ℤ E.toAffine.Point = ↑n ∧
+        Module.finrank ℤ E.toAffine.Point = n ∧
+          (-1) ^ n = ECParity.Euler.rootNumber E ∧
+            (∀ (d : (ℂ → ℂ) × (ℂ → ℂ) × ℕ × ℂ),
+                ECParity.Euler.IsCompletedTuple E d → analyticOrderAt d.1 1 = ↑n ∧ d.2.2.2 = (-1) ^ n) ∧
+              ∀ (G : ℂ → ℂ),
+                Meromorphic G →
+                  ECParity.HasRationalEulerProduct E G →
+                    meromorphicOrderAt G 1 = ↑↑n ∧
+                      ∀ (d : (ℂ → ℂ) × (ℂ → ℂ) × ℕ × ℂ), ECParity.Euler.IsCompletedTuple E d → G =ᶠ[𝓝[≠] 1] d.1
+'ECParity.Euler.euler_product_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.parity_with_continuations' depends on axioms: [propext, Classical.choice, Quot.sound]

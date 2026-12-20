@@ -1,0 +1,14 @@
+ECParity.rank_parity : ∀ (E : WeierstrassCurve ℚ) [inst : E.IsElliptic],
+  ∃! n,
+    Module.rank ℤ E.toAffine.Point = ↑n ∧
+      Module.finrank ℤ E.toAffine.Point = n ∧
+        (-1) ^ n = ECParity.Euler.rootNumber E ∧
+          ∀ (w : ℂ),
+            (∃ L Λ N,
+                ECParity.Inspection.EulerContinuation E L ∧
+                  Differentiable ℂ Λ ∧
+                    0 < N ∧
+                      (∀ (s : ℂ), 0 < s.re → Λ s = ↑N ^ (s / 2) * (2 * ↑Real.pi) ^ (-s) * Complex.Gamma s * L s) ∧
+                        ∀ (s : ℂ), Λ (2 - s) = w * Λ s) ↔
+              (-1) ^ n = w
+'ECParity.rank_parity' depends on axioms: [propext, Classical.choice, Quot.sound]

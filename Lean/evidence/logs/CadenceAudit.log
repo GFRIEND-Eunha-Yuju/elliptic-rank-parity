@@ -1,0 +1,76 @@
+ECParity.Prime.cadenceOfScore : ∀ (E : WeierstrassCurve ℚ) {A : Atlas} {N : ℕ} [NeZero N] {p : Nat.Primes}
+  {F : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (Gamma0 N)) 2},
+  (∀ (q : Nat.Primes), WeierstrassCurve.localPolynomial ℤ_[↑q] (E.baseChange ℚ_[↑q]) = A.poly q) →
+    Score (⇑F) A.tune →
+      A.trace p ≠ 0 →
+        fricke N ⇑F = -↑(A.trace p) • ⇑F →
+          HW.IsLFunction E (Cadence.plain F) ∧
+            Differentiable ℂ (Cadence.completed F) ∧
+              0 < N ∧
+                (∀ (s : ℂ), 0 < s.re → Cadence.completed F s = ECParity.completed N (Cadence.plain F) s) ∧
+                  ∀ (s : ℂ), Cadence.completed F (2 - s) = ↑(A.trace p) * Cadence.completed F s
+'ECParity.Prime.cadenceOfScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+ECParity.Prime.completionOfScore : ∀ (E : WeierstrassCurve ℚ) {A : Atlas} {N : ℕ} [NeZero N] {p : Nat.Primes}
+  {F : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (Gamma0 N)) 2},
+  (∀ (q : Nat.Primes), WeierstrassCurve.localPolynomial ℤ_[↑q] (E.baseChange ℚ_[↑q]) = A.poly q) →
+    Score (⇑F) A.tune →
+      A.trace p ≠ 0 →
+        fricke N ⇑F = -↑(A.trace p) • ⇑F →
+          ∃ L Λ,
+            HW.IsLFunction E L ∧
+              Differentiable ℂ Λ ∧
+                0 < N ∧
+                  (∀ (s : ℂ), 0 < s.re → Λ s = ECParity.completed N L s) ∧ ∀ (s : ℂ), Λ (2 - s) = ↑(A.trace p) * Λ s
+'ECParity.Prime.completionOfScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+ECParity.Prime.scaleAndSignOfScore : ∀ (E : WeierstrassCurve ℚ) {A : Atlas} {N : ℕ} [NeZero N] {p : Nat.Primes}
+  {F : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (Gamma0 N)) 2},
+  (∀ (q : Nat.Primes), WeierstrassCurve.localPolynomial ℤ_[↑q] (E.baseChange ℚ_[↑q]) = A.poly q) →
+    Score (⇑F) A.tune →
+      A.trace p ≠ 0 →
+        fricke N ⇑F = -↑(A.trace p) • ⇑F →
+          ∀ {G Ξ : ℂ → ℂ} {M : ℕ} {v : ℂ},
+            HW.IsLFunction E G →
+              0 < M →
+                (∀ (s : ℂ), 0 < s.re → Ξ s = ECParity.completed M G s) →
+                  (∀ (s : ℂ), Ξ (2 - s) = v * Ξ s) → M = N ∧ v = ↑(A.trace p)
+'ECParity.Prime.scaleAndSignOfScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+ECParity.Prime.isCompletionOfScore : ∀ (E : WeierstrassCurve ℚ) {A : Atlas} {N : ℕ} [NeZero N] {p : Nat.Primes}
+  {F : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (Gamma0 N)) 2},
+  (∀ (q : Nat.Primes), WeierstrassCurve.localPolynomial ℤ_[↑q] (E.baseChange ℚ_[↑q]) = A.poly q) →
+    Score (⇑F) A.tune →
+      A.trace p ≠ 0 → fricke N ⇑F = -↑(A.trace p) • ⇑F → HW.IsCompletion E (Cadence.plain F) (Cadence.completed F)
+'ECParity.Prime.isCompletionOfScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+ECParity.Prime.signOfScore : ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] {A : Atlas} {N : ℕ} [NeZero N] {p : Nat.Primes}
+  {F : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (Gamma0 N)) 2},
+  (∀ (q : Nat.Primes), WeierstrassCurve.localPolynomial ℤ_[↑q] (E.baseChange ℚ_[↑q]) = A.poly q) →
+    Score (⇑F) A.tune → A.trace p ≠ 0 → fricke N ⇑F = -↑(A.trace p) • ⇑F → ECParity.Euler.IsSign E ↑(A.trace p)
+'ECParity.Prime.signOfScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+ECParity.Prime.rootNumberOfScore : ∀ (E : WeierstrassCurve ℚ) [inst : E.IsElliptic] {A : Atlas} {N : ℕ} [NeZero N]
+  {p : Nat.Primes} {F : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (Gamma0 N)) 2},
+  (∀ (q : Nat.Primes), WeierstrassCurve.localPolynomial ℤ_[↑q] (E.baseChange ℚ_[↑q]) = A.poly q) →
+    Score (⇑F) A.tune → A.trace p ≠ 0 → fricke N ⇑F = -↑(A.trace p) • ⇑F → ECParity.Euler.rootNumber E = ↑(A.trace p)
+'ECParity.Prime.rootNumberOfScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+ECParity.Prime.primeScaleAndSignOfScore : ∀ (E : WeierstrassCurve ℚ) {A : Atlas} {p : Nat.Primes}
+  {F : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (Gamma0 ↑p)) 2},
+  (∀ (q : Nat.Primes), WeierstrassCurve.localPolynomial ℤ_[↑q] (E.baseChange ℚ_[↑q]) = A.poly q) →
+    Score (⇑F) A.tune →
+      A.trace p ≠ 0 →
+        fricke ↑p ⇑F = -↑(A.trace p) • ⇑F →
+          ∀ {G Ξ : ℂ → ℂ} {M : ℕ} {v : ℂ},
+            HW.IsLFunction E G →
+              0 < M →
+                (∀ (s : ℂ), 0 < s.re → Ξ s = ECParity.completed M G s) →
+                  (∀ (s : ℂ), Ξ (2 - s) = v * Ξ s) → M = ↑p ∧ v = ↑(A.trace p)
+'ECParity.Prime.primeScaleAndSignOfScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.RankCircuits.XL.Classic.Cadence.fe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.RankCircuits.XL.Classic.Cadence.plain_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.RankCircuits.XL.Classic.Cadence.plain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.RankCircuits.XL.Classic.Cadence.plain_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.RankCircuits.XL.Classic.Cadence.scale_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.scale_and_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.analytic_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.sign_eq_of_isSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.rootNumber_spec' depends on axioms: [propext, Classical.choice, Quot.sound]

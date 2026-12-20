@@ -1,0 +1,8 @@
+rank11 : ∃ n, Module.rank ℤ (E11 ℚ).toAffine.Point = ↑n ∧ Module.finrank ℤ (E11 ℚ).toAffine.Point = n ∧ Even n
+rank37 : ∃ n, Module.rank ℤ (E37 ℚ).toAffine.Point = ↑n ∧ Module.finrank ℤ (E37 ℚ).toAffine.Point = n ∧ Odd n
+even11 : Even (Module.finrank ℤ (E11 ℚ).toAffine.Point)
+odd37 : Odd (Module.finrank ℤ (E37 ℚ).toAffine.Point)
+'ECParity.Prime.rank11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.rank37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.even11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.odd37' depends on axioms: [propext, Classical.choice, Quot.sound]

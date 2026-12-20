@@ -1,0 +1,5 @@
+ECParity.Prime.matchedLead : ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
+  ∃ A,
+    (∀ (q : Nat.Primes), WeierstrassCurve.localPolynomial ℤ_[↑q] (E.baseChange ℚ_[↑q]) = A.poly q) ∧
+      A.Pervasive ∧ ∃ N, ∃ (_ : NeZero N), ∃ f, A.StrongAt N ∧ Music.Lead A N f ∧ f ≠ 0
+'ECParity.Prime.matchedLead' depends on axioms: [propext, Classical.choice, Quot.sound]

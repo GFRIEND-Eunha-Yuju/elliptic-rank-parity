@@ -1,0 +1,3 @@
+unique_completed_parity_of_rank : ∀ (E : WeierstrassCurve ℚ) [inst : E.IsElliptic],
+  (∃ L n, HW.IsLFunction E L ∧ analyticOrderAt L 1 = ↑n ∧ Module.rank ℤ E.toAffine.Point = ↑n) → CompletedRankParity E
+'ECParity.Euler.unique_completed_parity_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

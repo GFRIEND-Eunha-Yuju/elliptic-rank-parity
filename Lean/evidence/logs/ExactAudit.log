@@ -1,0 +1,12 @@
+literal_parity : ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] (w : ℂ),
+  (∃ L Λ N,
+      EulerContinuation E L ∧
+        Differentiable ℂ Λ ∧
+          0 < N ∧
+            (∀ (s : ℂ), 0 < s.re → Λ s = ↑N ^ (s / 2) * (2 * ↑Real.pi) ^ (-s) * Complex.Gamma s * L s) ∧
+              ∀ (s : ℂ), Λ (2 - s) = w * Λ s) ↔
+    (-1) ^ Module.finrank ℤ E.toAffine.Point = w
+'ECParity.Inspection.literal_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.BSD.RADCOM.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.parity_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

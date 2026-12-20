@@ -1,37 +1,46 @@
 # Rank parity from the central order of an elliptic L-function
 
-**Taoyu Zhu · Expository note · 20 December 2026**
+**Taoyu Zhu**<sup>1,2</sup> · Expository note and Lean formalisation · 20 December 2026<br>
+<sup>1</sup> Biomedical Pioneering Innovation Center (BIOPIC), Peking University, Beijing 100871, China<br>
+<sup>2</sup> Ourproof
 
-[Read the five-page paper](main.pdf) · [LaTeX source](main.tex) · [Checksums](SHA256SUMS)
+[Paper (PDF)](main.pdf) · [LaTeX](main.tex) · [Main theorem](Lean/Article.lean) · [Paper ↔ Lean](Lean/THEOREMS.md) · [Reproduce](Lean/REPRODUCE.md) · [Checksums](SHA256SUMS)
 
-For an elliptic curve $E/\mathbb{Q}$, let $w(E)$ denote the sign of the functional equation of the completed Hasse–Weil $L$-function. This note gives the classical deduction
+For every elliptic curve over the rationals, the sign of the completed Hasse–Weil functional equation is
 
 $$
-(-1)^{\operatorname{rank} E(\mathbb{Q})}
-= (-1)^{\operatorname{ord}_{s=1} L(E,s)} = w(E).
+w(E)=(-1)^{\operatorname{ord}_{s=1}L(E,s)}=(-1)^{\operatorname{rank}E(\mathbb Q)}.
 $$
 
-**What is assumed from the literature?** The first equality uses the rank equality stated in [OpenAI's preprint, Theorem 1.1, p. 1](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf). The deduction is complete with that cited input. It is neither an independent proof of the rank equality nor a claim of priority for parity. A [companion preprint, Corollary 30.2, p. 600](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf) already states parity over number fields by a different argument.
+The first equality follows by comparing the first nonzero terms at the centre. The second uses the rank equality in [OpenAI's preprint, Theorem 1.1](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf). This is a formalisation of a classical deduction, not a new proof of the rank theorem or a priority claim for parity. A [companion preprint, Corollary 30.2](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf) already gives parity over number fields by a different route.
 
-## Reading the proof
+## What the formal proof establishes
 
-- **Section 2, pp. 2–3.** The Euler product is nonzero at 5, so the central order is finite. Near 1 the completion factor is a holomorphic unit. If the first nonzero term is $c t^m$, reflection sends it to $(-1)^m c t^m$. Comparing coefficients gives the second equality above, even when the central value is zero. Theorem 2.5 also proves uniqueness of the entire completion, scale and sign.
-- **Section 3, p. 4.** Corollary 3.1 matches the Euler factors, including those at bad primes, before using the cited rank theorem. Two explicit nodal reductions give examples with opposite signs.
-- **Section 4, p. 5.** The verification statement distinguishes the analytic argument, the implication with an explicit arithmetic premise and the still incomplete end-to-end replay.
+- [`ECParity.rank_parity`](Lean/Article.lean) gives a unique natural number representing both the cardinal rank of the rational point group and its `finrank`. For every complex scalar, it characterises when a completion with that scalar exists. The statement takes neither the rank equality nor a sign as a hypothesis.
+- [`sign_eq`](Lean/Parity/EulerBridge.lean) isolates the arithmetic premise. [`parity`](Lean/Parity/Full.lean) applies the upstream proof `OAI.NumberTheory.BSD.RADCOM.main`. [`parity_with_continuations`](Lean/PaperParity.lean) also identifies the central order for every meromorphic representative of the same Euler product.
+- The sign is defined from the Euler product at **all** primes and a functional equation with a positive integer scale, independently of rank. Uniqueness identifies this sign with that of the classical conductor-level completion. The general arithmetic conductor formula and a product of local epsilon factors are not independently formalised here.
 
-## Verification status of this edition
+| Curve | Scale | Sign | Central order | Rank |
+|---|---:|---:|---|---|
+| $y^2+y=x^3-x^2$ | 11 | +1 | even | even |
+| $y^2+y=x^3-x$ | 37 | −1 | odd | odd |
 
-This is the **paper release**, not a release of a fully verified Lean proof. Lean has checked the analytic argument and the implication with the rank equality as an explicit premise. The upstream rank proof has not yet completed local replay. A separate check of the example arithmetic does not establish the local root-number formula. No independent formal identification with a product of local epsilon factors or with the minimal conductor is claimed.
+The [signs](Lean/PrimeSigns.lean) and [central orders](Lean/PrimeOrders.lean) do not use rank. The [rank conclusions](Lean/PrimeRanks.lean) use the rank theorem. Neither row asserts the exact rank.
 
-The main development targets Lean 4.34.1, [mathlib `d13f23b`](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612) and [openai/math `25d68c0`](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean). See the [upstream Lean guide](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md). This edition contains no proof binaries or third-party source trees.
+## Verification
 
-## Rebuild the paper
+With Lean 4.34.1 and prebuilt mathlib and dependencies, the [upstream source rebuild](Lean/evidence/upstream.json) passed for all 14,599 selected modules. The [local verification](Lean/evidence/report.json) used those sealed objects to compile all 48 local modules with warnings as errors and replay each with `leanchecker`. The 19 groups check 156 named axiom lists covering 139 distinct declarations. The [main theorem's output](Lean/evidence/logs/Article.log) lists exactly `propext`, `Classical.choice` and `Quot.sound`.
 
-With a TeX Live installation including `latexmk`, `newtx`, `microtype`, `tikz` and `fancyhdr`, run in this directory:
+See [inputs and attribution](Lean/SOURCES.md), [how to read the evidence](Lean/evidence/README.md) and [reproduction steps A and B](Lean/REPRODUCE.md). No third-party source tree or compiled cache is bundled. The paper describes the use of AI assistance.
 
 ```sh
-sha256sum -c SHA256SUMS  # use shasum -a 256 -c SHA256SUMS on macOS
+sha256sum -c SHA256SUMS  # macOS: shasum -a 256 -c SHA256SUMS
+python3 -B Lean/test_audit.py  # parser regression tests only
 latexmk -pdf -halt-on-error -interaction=nonstopmode main.tex
 ```
 
-The checksums identify the distributed files; a different TeX installation may produce different PDF bytes. The manuscript includes an AI disclosure and acknowledgements. The author thanks GFRIEND for inspiration and encouragement.
+Rebuilding the paper requires a TeX installation including `newtx`, `microtype`, `tikz` and `fancyhdr`. PDF bytes may differ across installations.
+
+## Acknowledgements
+
+The author thanks the contributors to the [Goldbach Open Conjecture Platform](https://www.goldbach.tech/) and the Zhihu AI4S Community. On a personal note, the author is grateful to Sowon, Yerin, Eunha, Yuju, SinB and Umji of GFRIEND for eleven years of companionship through their music.

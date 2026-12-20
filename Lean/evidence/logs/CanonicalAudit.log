@@ -1,0 +1,15 @@
+ECParity.Euler.unique_completed_data : ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
+  ∃! d,
+    OAI.NumberTheory.RankCircuits.HW.IsLFunction E d.1 ∧
+      Differentiable ℂ d.2.1 ∧
+        0 < d.2.2.1 ∧
+          (∀ (s : ℂ), 0 < s.re → d.2.1 s = ECParity.completed d.2.2.1 d.1 s) ∧
+            ∀ (s : ℂ), d.2.1 (2 - s) = d.2.2.2 * d.2.1 s
+@ECParity.Euler.rank_parity_iff_mod_two : ∀ {E : WeierstrassCurve ℚ} [inst : E.IsElliptic] {L : ℂ → ℂ} {r n : ℕ},
+  OAI.NumberTheory.RankCircuits.HW.IsLFunction E L →
+    Module.rank ℤ E.toAffine.Point = ↑r →
+      analyticOrderAt L 1 = ↑n →
+        ((-1) ^ Module.finrank ℤ E.toAffine.Point = ECParity.Euler.rootNumber E ↔ r % 2 = n % 2)
+'ECParity.Euler.unique_completed_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.pow_neg_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.rank_parity_iff_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]

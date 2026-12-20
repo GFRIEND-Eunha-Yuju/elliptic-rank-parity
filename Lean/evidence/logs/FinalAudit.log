@@ -1,0 +1,34 @@
+parity : ∀ (E : WeierstrassCurve ℚ) [inst : E.IsElliptic], (-1) ^ Module.finrank ℤ E.toAffine.Point = rootNumber E
+parity_for_every_sign : ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] {w : ℂ},
+  IsSign E w → (-1) ^ Module.finrank ℤ E.toAffine.Point = w
+parity_certificate : ∀ (E : WeierstrassCurve ℚ) [inst : E.IsElliptic],
+  ∃ L n,
+    OAI.NumberTheory.RankCircuits.HW.IsLFunction E L ∧
+      analyticOrderAt L 1 = ↑n ∧ Module.rank ℤ E.toAffine.Point = ↑n ∧ (-1) ^ n = rootNumber E
+def ECParity.Euler.IsSign : WeierstrassCurve ℚ → ℂ → Prop :=
+fun E w =>
+  ∃ L Λ N,
+    OAI.NumberTheory.RankCircuits.HW.IsLFunction E L ∧
+      Differentiable ℂ Λ ∧
+        0 < N ∧ (∀ (s : ℂ), 0 < s.re → Λ s = ECParity.completed N L s) ∧ ∀ (s : ℂ), Λ (2 - s) = w * Λ s
+def ECParity.Euler.rootNumber : (E : WeierstrassCurve ℚ) → [E.IsElliptic] → ℂ :=
+fun E [E.IsElliptic] => Classical.choose ⋯
+def OAI.NumberTheory.BSD.MainStatement : Prop :=
+∀ (E : WeierstrassCurve ℚ),
+  E.IsElliptic →
+    (∃! L, OAI.NumberTheory.EllipticRank.IsLFunction E L) ∧
+      ∀ (L : ℂ → ℂ),
+        OAI.NumberTheory.EllipticRank.IsLFunction E L →
+          ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+def OAI.NumberTheory.EllipticRank.pointRank : WeierstrassCurve ℚ → Cardinal.{0} :=
+fun E => Module.rank ℤ E.toAffine.Point
+'OAI.NumberTheory.BSD.RADCOM.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.completions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.rootNumber_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.rootNumber_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.scale_and_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.order_and_rootNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.sign_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.parity_for_every_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.parity_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

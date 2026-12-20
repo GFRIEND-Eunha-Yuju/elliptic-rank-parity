@@ -1,0 +1,8 @@
+parity_of_inputs : OAI.NumberTheory.BSD.MainStatement →
+  ∀ (modular : OAI.NumberTheory.RankCircuits.CompletionExistence) (E : WeierstrassCurve ℚ) [inst : E.IsElliptic],
+    (-1) ^ Module.finrank ℤ E.toAffine.Point = rootFrom modular E
+'ECParity.Euler.sign_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.sign_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.sign_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.rootFrom_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.parity_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]

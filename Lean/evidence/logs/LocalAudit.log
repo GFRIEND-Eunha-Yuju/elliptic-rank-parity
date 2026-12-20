@@ -1,0 +1,78 @@
+def ECParity.E11.{u_1} : (R : Type u_1) → [CommRing R] → WeierstrassCurve R :=
+fun R [CommRing R] => { a₁ := 0, a₂ := -1, a₃ := 1, a₄ := 0, a₆ := 0 }
+def ECParity.E37.{u_1} : (R : Type u_1) → [CommRing R] → WeierstrassCurve R :=
+fun R [CommRing R] => { a₁ := 0, a₂ := 0, a₃ := 1, a₄ := -1, a₆ := 0 }
+def WeierstrassCurve.localPolynomial.{u_1, u_2} : (R : Type u_1) →
+  [inst : CommRing R] →
+    [inst_1 : IsDomain R] →
+      [IsDiscreteValuationRing R] →
+        {K : Type u_2} →
+          [inst_3 : Field K] → [inst_4 : Algebra R K] → [IsFractionRing R K] → WeierstrassCurve K → ℤ[X] :=
+fun R [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K} [Field K] [Algebra R K] [IsFractionRing R K] W =>
+  if HasGoodReduction R (minimal R W) then
+    1 - C (↑(Nat.card (IsLocalRing.ResidueField R)) + 1 - ↑(Nat.card (reduction R (minimal R W)).toAffine.Point)) * X +
+      C ↑(Nat.card (IsLocalRing.ResidueField R)) * X ^ 2
+  else
+    if HasSplitMultiplicativeReduction R (minimal R W) then 1 - X
+    else if HasMultiplicativeReduction R (minimal R W) then 1 + X else 1
+def OAI.NumberTheory.RankCircuits.HW.localFactor : WeierstrassCurve ℚ → ℂ → Nat.Primes → ℂ :=
+fun E s p =>
+  have poly := localPolynomial ℤ_[↑p] E⁄ℚ_[↑p];
+  (eval₂ (Int.castRingHom ℂ) (↑↑p ^ (-s)) poly)⁻¹
+def OAI.NumberTheory.EllipticRank.localFactor : WeierstrassCurve ℚ → ℂ → Nat.Primes → ℂ :=
+fun E s p =>
+  have poly := localPolynomial ℤ_[↑p] E⁄ℚ_[↑p];
+  (eval₂ (Int.castRingHom ℂ) (↑↑p ^ (-s)) poly)⁻¹
+E11_elliptic : (E11 ℚ).IsElliptic
+E37_elliptic : (E37 ℚ).IsElliptic
+E11_baseChange : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)], (E11 ℚ)⁄ℚ_[p] = E11 ℚ_[p]
+E37_baseChange : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)], (E37 ℚ)⁄ℚ_[p] = E37 ℚ_[p]
+E11_reduction : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  IsMinimal ℤ_[p] (E11 ℚ)⁄ℚ_[p] ∧
+    (HasGoodReduction ℤ_[p] (E11 ℚ)⁄ℚ_[p] ↔ p ≠ 11) ∧ (HasMultiplicativeReduction ℤ_[p] (E11 ℚ)⁄ℚ_[p] ↔ p = 11)
+E37_reduction : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  IsMinimal ℤ_[p] (E37 ℚ)⁄ℚ_[p] ∧
+    (HasGoodReduction ℤ_[p] (E37 ℚ)⁄ℚ_[p] ↔ p ≠ 37) ∧ (HasMultiplicativeReduction ℤ_[p] (E37 ℚ)⁄ℚ_[p] ↔ p = 37)
+E11_baseChange_split : HasSplitMultiplicativeReduction ℤ_[11] (E11 ℚ)⁄ℚ_[11]
+E37_baseChange_nonsplit : HasMultiplicativeReduction ℤ_[37] (E37 ℚ)⁄ℚ_[37] ∧
+  ¬HasSplitMultiplicativeReduction ℤ_[37] (E37 ℚ)⁄ℚ_[37]
+minimal_tests : ∀ (R : Type u_1) [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : IsDiscreteValuationRing R]
+  {K : Type u_2} [inst_3 : Field K] [inst_4 : Algebra R K] [inst_5 : IsFractionRing R K] (W : WeierstrassCurve K)
+  [IsMinimal R W] [W.IsElliptic],
+  (HasGoodReduction R (minimal R W) ↔ HasGoodReduction R W) ∧
+    (HasMultiplicativeReduction R (minimal R W) ↔ HasMultiplicativeReduction R W) ∧
+      (HasSplitMultiplicativeReduction R (minimal R W) ↔ HasSplitMultiplicativeReduction R W)
+E11_chosen_reduction : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  (HasGoodReduction ℤ_[p] (minimal ℤ_[p] (E11 ℚ)⁄ℚ_[p]) ↔ p ≠ 11) ∧
+    (HasMultiplicativeReduction ℤ_[p] (minimal ℤ_[p] (E11 ℚ)⁄ℚ_[p]) ↔ p = 11)
+E37_chosen_reduction : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  (HasGoodReduction ℤ_[p] (minimal ℤ_[p] (E37 ℚ)⁄ℚ_[p]) ↔ p ≠ 37) ∧
+    (HasMultiplicativeReduction ℤ_[p] (minimal ℤ_[p] (E37 ℚ)⁄ℚ_[p]) ↔ p = 37)
+E11_chosen_split : HasSplitMultiplicativeReduction ℤ_[11] (minimal ℤ_[11] (E11 ℚ)⁄ℚ_[11])
+E37_chosen_nonsplit : HasMultiplicativeReduction ℤ_[37] (minimal ℤ_[37] (E37 ℚ)⁄ℚ_[37]) ∧
+  ¬HasSplitMultiplicativeReduction ℤ_[37] (minimal ℤ_[37] (E37 ℚ)⁄ℚ_[37])
+E11_localPolynomial : localPolynomial ℤ_[11] (E11 ℚ)⁄ℚ_[11] = 1 - X
+E37_localPolynomial : localPolynomial ℤ_[37] (E37 ℚ)⁄ℚ_[37] = 1 + X
+E11_HW_localFactor : ∀ (s : ℂ), HW.localFactor (E11 ℚ) s ⟨11, ⋯⟩ = (1 - 11 ^ (-s))⁻¹
+E37_HW_localFactor : ∀ (s : ℂ), HW.localFactor (E37 ℚ) s ⟨37, ⋯⟩ = (1 + 37 ^ (-s))⁻¹
+E11_rank_localFactor : ∀ (s : ℂ), EllipticRank.localFactor (E11 ℚ) s ⟨11, ⋯⟩ = (1 - 11 ^ (-s))⁻¹
+E37_rank_localFactor : ∀ (s : ℂ), EllipticRank.localFactor (E37 ℚ) s ⟨37, ⋯⟩ = (1 + 37 ^ (-s))⁻¹
+'ECParity.E11_elliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E37_elliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E11_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E37_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E11_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E37_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E11_baseChange_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E37_baseChange_nonsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.minimal_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E11_chosen_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E37_chosen_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E11_chosen_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E37_chosen_nonsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E11_localPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E37_localPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E11_HW_localFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E37_HW_localFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E11_rank_localFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.E37_rank_localFactor' depends on axioms: [propext, Classical.choice, Quot.sound]

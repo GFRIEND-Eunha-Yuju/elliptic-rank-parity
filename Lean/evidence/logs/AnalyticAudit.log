@@ -1,0 +1,29 @@
+ECParity.Euler.order_and_rootNumber : ∀ (E : WeierstrassCurve ℚ) [inst : E.IsElliptic],
+  ∃ L n,
+    OAI.NumberTheory.RankCircuits.HW.IsLFunction E L ∧ analyticOrderAt L 1 = ↑n ∧ (-1) ^ n = ECParity.Euler.rootNumber E
+@ECParity.Euler.scale_and_sign : ∀ {E : WeierstrassCurve ℚ} {L G Λ Ξ : ℂ → ℂ} {N M : ℕ} {w v : ℂ},
+  OAI.NumberTheory.RankCircuits.HW.IsLFunction E L →
+    OAI.NumberTheory.RankCircuits.HW.IsLFunction E G →
+      0 < N →
+        0 < M →
+          (∀ (s : ℂ), 0 < s.re → Λ s = ECParity.completed N L s) →
+            (∀ (s : ℂ), 0 < s.re → Ξ s = ECParity.completed M G s) →
+              (∀ (s : ℂ), Λ (2 - s) = w * Λ s) → (∀ (s : ℂ), Ξ (2 - s) = v * Ξ s) → N = M ∧ w = v
+'OAI.NumberTheory.RankCircuits.LT.modularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.completions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.signed_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.rootNumber_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.rootNumber_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Nonzero.euler_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Nonzero.order_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Nonzero.finite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Nonzero.not_identically_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.euler_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.on_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.analytic_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.euler_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.analytic_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.sign_eq_of_isSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.rootNumber_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.order_and_rootNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Euler.scale_and_sign' depends on axioms: [propext, Classical.choice, Quot.sound]

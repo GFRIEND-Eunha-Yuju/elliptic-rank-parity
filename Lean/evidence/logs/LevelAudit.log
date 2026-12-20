@@ -1,0 +1,17 @@
+ECParity.Prime.primeLevel (E : WeierstrassCurve ℚ) [E.IsElliptic] (p : Nat.Primes) (A : Atlas) (N : ℕ) (a : ℤ)
+  (poly : ∀ (q : Nat.Primes), WeierstrassCurve.localPolynomial ℤ_[↑q] (E.baseChange ℚ_[↑q]) = A.poly q)
+  (hn : A.StrongAt N)
+  (good :
+    ∀ (q : Nat.Primes),
+      q ≠ p → WeierstrassCurve.HasGoodReduction ℤ_[↑q] (WeierstrassCurve.minimal ℤ_[↑q] (E.baseChange ℚ_[↑q])))
+  (hp : WeierstrassCurve.localPolynomial ℤ_[↑p] (E.baseChange ℚ_[↑p]) = 1 - C a * X) (ha : a ≠ 0) :
+  A.trace p = a ∧ N.factorization ↑p = 1 ∧ ∀ (q : Nat.Primes), q ≠ p → N.factorization ↑q = 0
+ECParity.Prime.primeLevel_eq (E : WeierstrassCurve ℚ) [E.IsElliptic] (p : Nat.Primes) (A : Atlas) (N : ℕ) (a : ℤ)
+  (poly : ∀ (q : Nat.Primes), WeierstrassCurve.localPolynomial ℤ_[↑q] (E.baseChange ℚ_[↑q]) = A.poly q)
+  (hn : A.StrongAt N)
+  (good :
+    ∀ (q : Nat.Primes),
+      q ≠ p → WeierstrassCurve.HasGoodReduction ℤ_[↑q] (WeierstrassCurve.minimal ℤ_[↑q] (E.baseChange ℚ_[↑q])))
+  (hp : WeierstrassCurve.localPolynomial ℤ_[↑p] (E.baseChange ℚ_[↑p]) = 1 - C a * X) (ha : a ≠ 0) : N = ↑p
+'ECParity.Prime.primeLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECParity.Prime.primeLevel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
