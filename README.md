@@ -1,10 +1,16 @@
-# Rank parity from the central order of an elliptic L-function
+# Parity Conjecture for Elliptic Curves (1966)
+
+**Question.** Can we tell whether the rank of an elliptic curve over the rationals is even or odd without computing the rank? The conjecture says that the sign in its functional equation gives the answer: $+1$ means even and $-1$ means odd.
+
+**This work.** The note and Lean 4 formalisation derive this rule from the equality of algebraic and analytic rank. Two examples show how the signs differ for curves of levels 11 and 37. The date in the title refers to [Birch and Stephens’ 1966 study](https://doi.org/10.1016/0040-9383(66)90021-8) of special families of curves.
 
 **Taoyu Zhu**<sup>1,2</sup> · Expository note and Lean formalisation · 20 December 2026<br>
 <sup>1</sup> Biomedical Pioneering Innovation Center (BIOPIC), Peking University, Beijing 100871, China<br>
 <sup>2</sup> Ourproof
 
-[Paper (PDF)](main.pdf) · [LaTeX](main.tex) · [Main theorem](Lean/Article.lean) · [Paper ↔ Lean](Lean/THEOREMS.md) · [Reproduce](Lean/REPRODUCE.md) · [Checksums](SHA256SUMS)
+[Rank parity from the central order of an elliptic L-function (PDF)](main.pdf) · [LaTeX](main.tex) · [Main theorem](Lean/Article.lean) · [Paper ↔ Lean](Lean/THEOREMS.md) · [Reproduce](Lean/REPRODUCE.md) · [Checksums](SHA256SUMS)
+
+## The parity formula
 
 For every elliptic curve over the rationals, the sign of the completed Hasse–Weil functional equation is
 
